@@ -1,10 +1,3 @@
-"""ESP32 pan/tilt serial controller and smoothed control logic.
-
-Run directly to check serial connectivity. It sends the neutral command only
-after you explicitly pass --send-neutral:
-    python servo_controller.py
-    python servo_controller.py --send-neutral
-"""
 import argparse
 import time
 import serial
