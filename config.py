@@ -1,16 +1,10 @@
-"""Central configuration for the ESP32-CAM balloon tracker.
-
-Edit CAMERA_IP, SERIAL_PORT and MODEL_PATH before running main.py.
-"""
 import os
 
 MODEL_PATH = "best.pt"
-
-# Example: "10.145.179.34" -> http://10.145.179.34:81/stream
 CAMERA_IP = ""
 STREAM_URL = f"http://{CAMERA_IP}:81/stream" if CAMERA_IP else ""
 
-SERIAL_PORT = "COM10"       # Windows example; Linux may be /dev/ttyUSB0
+SERIAL_PORT = "COM10"    
 BAUD_RATE = 115200
 
 PAN_HOME, TILT_HOME = 90, 63
