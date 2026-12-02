@@ -1,8 +1,3 @@
-"""Kalman smoothing for detected object centre.
-
-Run directly for a synthetic filter test:
-    python kalman_tracker.py
-"""
 import time
 import cv2
 import numpy as np
