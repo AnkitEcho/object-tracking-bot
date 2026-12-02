@@ -1,8 +1,3 @@
-"""YOLO detector.
-
-Run directly to test model + camera detection:
-    python detector.py
-"""
 import time
 import cv2
 import numpy as np
