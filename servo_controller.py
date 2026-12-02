@@ -8,7 +8,6 @@ from config import (
     MAX_STEP, MAX_TILT_STEP, PAN_SIGN, TILT_SIGN, KD, KD_TILT,
     MIN_SERVO_CHANGE, EASE, SLEW_PAN, SLEW_TILT
 )
-
 def clamp(value, low, high):
     return max(low, min(high, value))
 
