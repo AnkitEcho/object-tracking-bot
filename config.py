@@ -1,0 +1,51 @@
+"""Central configuration for the ESP32-CAM balloon tracker.
+
+Edit CAMERA_IP, SERIAL_PORT and MODEL_PATH before running main.py.
+"""
+import os
+
+MODEL_PATH = "best.pt"
+
+# Example: "10.145.179.34" -> http://10.145.179.34:81/stream
+CAMERA_IP = ""
+STREAM_URL = f"http://{CAMERA_IP}:81/stream" if CAMERA_IP else ""
+
+SERIAL_PORT = "COM10"       # Windows example; Linux may be /dev/ttyUSB0
+BAUD_RATE = 115200
+
+PAN_HOME, TILT_HOME = 90, 63
+MIN_PAN, MAX_PAN = 40, 140
+MIN_TILT, MAX_TILT = 40, 100
+
+SERVO_INTERVAL = 0.06
+LASER_OFFSET_X, LASER_OFFSET_Y = -43, 30
+
+PAN_DEAD_ZONE_ENTER, PAN_DEAD_ZONE_EXIT = 12, 7
+TILT_DEAD_ZONE_ENTER, TILT_DEAD_ZONE_EXIT = 20, 8
+
+GAIN, TILT_GAIN = 0.055, 0.050
+MAX_STEP, MAX_TILT_STEP = 4.0, 2.5
+SETTLE_TIME = 0.12
+KD, KD_TILT = 0.006, 0.005
+
+SMOOTH_INTERVAL = 0.02
+EASE = 0.25
+SLEW_PAN, SLEW_TILT = 1.0, 0.8
+
+PAN_SIGN, TILT_SIGN = -1, 1
+
+CONFIDENCE = 0.72
+YOLO_IMAGE_SIZE = None
+VALID_CLASS_IDS = [0, 1]
+MAX_DETECTION_AGE = 0.35
+
+PROCESS_NOISE_POS = 0.5
+PROCESS_NOISE_VEL = 1.0
+MEASUREMENT_NOISE = 8.0
+KALMAN_RESET_AFTER = 1.0
+MIN_SERVO_CHANGE = 0.15
+
+os.environ.setdefault(
+    "OPENCV_FFMPEG_CAPTURE_OPTIONS",
+    "fflags;nobuffer|flags;low_delay|probesize;32|analyzeduration;0",
+)
