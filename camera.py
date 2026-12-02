@@ -1,15 +1,9 @@
-"""ESP32-CAM stream reader and latest-frame buffer.
-
-Run directly for a camera-only preview:
-    python camera.py
-"""
 import threading
 import time
 import cv2
 from config import STREAM_URL
 
 class FrameHub:
-    """Thread-safe holder that exposes only the newest camera frame."""
     def __init__(self):
         self.cond = threading.Condition()
         self.frame = None
