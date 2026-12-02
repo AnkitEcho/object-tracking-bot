@@ -1,5 +1,4 @@
-"""Main application: camera + YOLO + Kalman + pan/tilt tracking.
-
+"""
 Keys:
   M: toggle servo tracking (starts OFF)
   N: stop tracking and return to neutral
@@ -21,7 +20,6 @@ from kalman_tracker import KalmanTracker
 from servo_controller import ServoController, clamp
 
 def main():
-    # Hardware safety: keep servo power disconnected for the first test.
     camera = Camera()
     detector = BalloonDetector(MODEL_PATH)
     servo = None
@@ -45,7 +43,6 @@ def main():
         h, w = first_frame.shape[:2]
         detector.warmup(first_frame)
 
-        # Connect only after camera/model initialization has succeeded.
         servo = ServoController(connect=True)
         servo.send(PAN_HOME, TILT_HOME)
 
